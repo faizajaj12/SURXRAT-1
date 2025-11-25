@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SURXRAT - Control Panel</title>
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --accent-color: #0f3460;
+            --danger-color: #e94560;
+            --text-color: #f1f1f1;
+            --dark-text: #333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--secondary-color);
+            padding: 15px 0;
+            border-bottom: 2px solid var(--danger-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            width: 60px;
+            height: 60px;
+            margin-right: 15px;
+            border-radius: 50%;
+            border: 2px solid var(--danger-color);
+            animation: pulse 2s infinite;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            color: var(--danger-color);
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.5);
+        }
+        
+        .login-section {
+            display: flex;
+            align-items: center;
+        }
+        
+        .login-section input {
+            padding: 8px 12px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--text-color);
+        }
+        
+        .login-section button {
+            padding: 8px 15px;
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .login-section button:hover {
+            background-color: #ff2e63;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: none;
+            margin-top: 20px;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background-color: var(--secondary-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h3 {
+            color: var(--danger-color);
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        .feature-list {
+            list-style-type: none;
+        }
+        
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #1a508b;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .btn-danger:hover {
+            background-color: #ff2e63;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--secondary-color);
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+        }
+        
+        .modal-content h2 {
+            color: var(--danger-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 4px;
+            color: var(--text-color);
+        }
+        
+        .modal-content button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            background-color: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .modal-content button:hover {
+            background-color: #ff2e63;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(233, 69, 96, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(233, 69, 96, 0);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+            
+            .login-section {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cGF0aCBmaWxsPSIjZTk0NTYwIiBkPSJNMjU2IDhDMTE5IDggOCAxMTkgOCAyNTZzMTExIDI0OCAyNDggMjQ4IDI0OC0xMTEgMjQ4LTI0OFMzOTMgOCAyNTYgOHptMCA0NDhjLTEwMS41IDAtMTg0LTgyLjUtMTg0LTE4NFMxNTQuNSA4OCAyNTYgODhzMTg0IDgyLjUgMTg0IDE4NC04Mi41IDE4NC0xODQgMTg0em0wLTMxMmMtNjEuOSAwLTExMiA1MC4xLTExMiAxMTJzNTAuMSAxMTIgMTEyIDExMiAxMTItNTAuMSAxMTItMTEyLTUwLjEtMTEyLTExMi0xMTJ6bTAgMTY4Yy0zMC45IDAtNTYgMjUuMS01NiA1NnMyNS4xIDU2IDU2IDU2IDU2LTI1LjEgNTYtNTYtMjUuMS01Ni01Ni01NnptMCA0MGMtOC44IDAtMTYgNy4yLTE2IDE2czcuMiAxNiAxNiAxNiAxNi03LjIgMTYtMTYtNy4yLTE2LTE2LTE2eiIvPjwvc3ZnPg==" alt="Logo Anime Seram">
+                <h1>SURXRAT</h1>
+            </div>
+            <div class="login-section">
+                <input type="text" id="username" placeholder="Username">
+                <input type="password" id="password" placeholder="Password">
+                <button id="loginBtn">Login</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content" id="mainContent">
+            <div class="dashboard">
+                <div class="card">
+                    <h3>Akses Data Target</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <span>Akses File & Foto</span>
+                            <button class="btn">Akses</button>
+                        </li>
+                        <li>
+                            <span>Data Lokasi</span>
+                            <button class="btn">Lacak</button>
+                        </li>
+                        <li>
+                            <span>Data Pribadi</span>
+                            <button class="btn">Ambil</button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Fitur Kontrol</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <span>Kontrol Lampu Senter</span>
+                            <button class="btn" id="flashlightBtn">Nyalakan</button>
+                        </li>
+                        <li>
+                            <span>File Jahat</span>
+                            <button class="btn btn-danger">Kirim</button>
+                        </li>
+                        <li>
+                            <span>Test Suara Google</span>
+                            <button class="btn">Putar</button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Penyadapan</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <span>SMS</span>
+                            <button class="btn">Sadap</button>
+                        </li>
+                        <li>
+                            <span>WhatsApp</span>
+                            <button class="btn">Sadap</button>
+                        </li>
+                        <li>
+                            <span>TikTok</span>
+                            <button class="btn">Sadap</button>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Keamanan & Lainnya</h3>
+                    <ul class="feature-list">
+                        <li>
+                            <span>Kunci Aplikasi</span>
+                            <button class="btn" id="lockBtn">Aktifkan</button>
+                        </li>
+                        <li>
+                            <span>Buat Link Target</span>
+                            <button class="btn">Buat</button>
+                        </li>
+                        <li>
+                            <span>Status Koneksi</span>
+                            <span style="color: #4CAF50;">● Terhubung</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Log Aktivitas</h3>
+                <div style="height: 200px; overflow-y: auto; background-color: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px;">
+                    <p>> Sistem SURXRAT diinisialisasi</p>
+                    <p>> Koneksi ke target berhasil</p>
+                    <p>> Menunggu perintah...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Kunci -->
+    <div class="modal" id="lockModal">
+        <div class="modal-content">
+            <h2>Kunci Aplikasi</h2>
+            <p>Aplikasi telah terkunci. Masukkan kode untuk membuka:</p>
+            <input type="password" id="unlockCode" placeholder="Masukkan Kode">
+            <button id="unlockBtn">Buka Kunci</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>SURXRAT Control Panel &copy; 2023 - Hanya untuk tujuan edukasi</p>
+        </div>
+    </footer>
+
+    <script>
+        // Login Functionality
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'SURXRAT' && password === 'zxr') {
+                document.getElementById('mainContent').style.display = 'block';
+                alert('Login berhasil! Selamat datang di SURXRAT.');
+            } else {
+                alert('Username atau password salah!');
+            }
+        });
+        
+        // Flashlight Toggle
+        document.getElementById('flashlightBtn').addEventListener('click', function() {
+            const btn = document.getElementById('flashlightBtn');
+            if (btn.textContent === 'Nyalakan') {
+                btn.textContent = 'Matikan';
+                btn.classList.add('btn-danger');
+                alert('Lampu senter dinyalakan!');
+            } else {
+                btn.textContent = 'Nyalakan';
+                btn.classList.remove('btn-danger');
+                alert('Lampu senter dimatikan!');
+            }
+        });
+        
+        // Lock Functionality
+        document.getElementById('lockBtn').addEventListener('click', function() {
+            document.getElementById('lockModal').style.display = 'flex';
+        });
+        
+        document.getElementById('unlockBtn').addEventListener('click', function() {
+            const code = document.getElementById('unlockCode').value;
+            if (code === '03851') {
+                document.getElementById('lockModal').style.display = 'none';
+                alert('Kunci berhasil dibuka!');
+            } else {
+                alert('Kode salah! Coba lagi.');
+            }
+        });
+        
+        // Simulate functionality for other buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            if (!button.id) {
+                button.addEventListener('click', function() {
+                    alert('Fitur ' + this.parentElement.querySelector('span').textContent + ' diaktifkan!');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
